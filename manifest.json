@@ -1,0 +1,16 @@
+{
+  "name": "ESP32_MCP2515 CAN Sniffer",
+  "version": "1.4",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "firmware/ESP32_MCP2515_v1.4_merged.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}
