@@ -1,6 +1,9 @@
 {
   "name": "ESP32_MCP2515 CAN Sniffer",
   "version": "1.4",
+  "size": 1204224,
+  "md5": "439FD37111DC0E0A4D36829C2D536648",
+  "sha256": "4793305913ED8E1F4359FE89B7895D10335DCF12E36E9BD2F746ECBC51214B2C",
   "new_install_prompt_erase": true,
   "builds": [
     {

@@ -52,7 +52,7 @@
   <span class="logo">CAN</span>
   <h1>ESP32_MCP2515</h1>
   <div class="sub">CAN bus sniffer &middot; OBD-II decoder &middot; DBC signals</div>
-  <div class="ver">firmware v1.4</div>
+  <div class="ver">firmware v<span id="ver">1.4</span></div>
 </header>
 
 <main>
@@ -88,9 +88,9 @@
     <h2>Install manual (esptool)</h2>
     <p class="meta" style="margin-top:0">Butuh Python 3 + <code>pip install esptool</code>.</p>
     <pre>esptool.py --chip esp32 -p COM5 -b 460800 erase_flash
-esptool.py --chip esp32 -p COM5 -b 460800 write_flash 0x0 "ESP32_MCP2515_v1.4_merged.bin"</pre>
+esptool.py --chip esp32 -p COM5 -b 460800 write_flash 0x0 "<span id="fname">ESP32_MCP2515_v1.4_merged.bin</span>"</pre>
     <p style="margin:14px 0 0">
-      <a class="btn ghost" href="firmware/ESP32_MCP2515_v1.4_merged.bin" download>Download .bin</a>
+      <a class="btn ghost" id="binlink" href="firmware/ESP32_MCP2515_v1.4_merged.bin" download>Download .bin</a>
       &nbsp;
       <a class="btn ghost" href="https://github.com/bytebleed2025-star/ESP32_MCP2515-Installer/archive/refs/heads/main.zip">Installer Windows (.zip)</a>
     </p>
@@ -117,10 +117,10 @@ esptool.py --chip esp32 -p COM5 -b 460800 write_flash 0x0 "ESP32_MCP2515_v1.4_me
   <div class="card">
     <h2>Verifikasi file</h2>
     <table>
-      <tr><th>File</th><td>ESP32_MCP2515_v1.4_merged.bin</td></tr>
-      <tr><th>Size</th><td>1,204,224 bytes</td></tr>
-      <tr><th>MD5</th><td class="checksum">439FD37111DC0E0A4D36829C2D536648</td></tr>
-      <tr><th>SHA-256</th><td class="checksum">4793305913ED8E1F4359FE89B7895D10335DCF12E36E9BD2F746ECBC51214B2C</td></tr>
+      <tr><th>File</th><td id="fname2">ESP32_MCP2515_v1.4_merged.bin</td></tr>
+      <tr><th>Size</th><td id="fsize">1,204,224 bytes</td></tr>
+      <tr><th>MD5</th><td class="checksum" id="fmd5">439FD37111DC0E0A4D36829C2D536648</td></tr>
+      <tr><th>SHA-256</th><td class="checksum" id="fsha">4793305913ED8E1F4359FE89B7895D10335DCF12E36E9BD2F746ECBC51214B2C</td></tr>
     </table>
   </div>
 </main>
@@ -129,6 +129,24 @@ esptool.py --chip esp32 -p COM5 -b 460800 write_flash 0x0 "ESP32_MCP2515_v1.4_me
   Firmware didistribusikan sebagai binary. Source code tidak dipublikasikan.<br>
   <a href="https://github.com/bytebleed2025-star/ESP32_MCP2515-Installer/releases">Semua rilis</a>
 </footer>
+
+<script>
+fetch('manifest.json').then(function(r){ return r.json(); }).then(function(m){
+  var v = m.version || '?';
+  document.getElementById('ver').textContent = v;
+  var part = (m.builds && m.builds[0] && m.builds[0].parts && m.builds[0].parts[0]) || {};
+  var path = part.path || '';
+  var name = path.split('/').pop();
+  if (name) {
+    document.getElementById('fname').textContent  = name;
+    document.getElementById('fname2').textContent = name;
+    document.getElementById('binlink').href       = path;
+  }
+  if (m.size)  document.getElementById('fsize').textContent = Number(m.size).toLocaleString('en-US') + ' bytes';
+  if (m.md5)   document.getElementById('fmd5').textContent  = m.md5;
+  if (m.sha256) document.getElementById('fsha').textContent = m.sha256;
+}).catch(function(){});
+</script>
 
 </body>
 </html>
